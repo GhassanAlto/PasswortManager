@@ -1,0 +1,129 @@
+﻿<Window x:Class="PasswortManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PasswortManager"
+        mc:Ignorable="d" Icon="Icon.ico" 
+        Title="Passwort Manager" Height="550" Width="800" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            
+            <Label Content="Passwort Manager" FontSize="36" FontWeight="Bold" Foreground="Red" HorizontalContentAlignment="Center" 
+                   VerticalAlignment="Center" Height="60" HorizontalAlignment="Center" MouseUp="Label_MouseUp" />
+            <Button Content="Options" x:Name="BtnShowUserOptions" Style="{StaticResource MainButtonStyle}" Click="BtnShowUserOptions_Click" 
+                    Cursor="Hand" HorizontalAlignment="Left" VerticalAlignment="Top" MaxWidth="100"/>
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+
+                <Label x:Name="ResultTextBlock" Style="{StaticResource LabelStyle}" Foreground="Blue"  FontSize="18" FontWeight="Normal" VerticalAlignment="Bottom" HorizontalAlignment="Center" />
+                <StackPanel Grid.Column="1" Cursor="" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,-30,0,0">
+                    <ListBox x:Name="UserOptions"  HorizontalAlignment="Left"  Background="{x:Null}" BorderBrush="{x:Null}" 
+                             Visibility="Collapsed" SelectionChanged="UserOptions_SelectionChanged"  FontSize="12">
+                        <ListBoxItem Content="Anmelden"/>
+                        <ListBoxItem Content="Registrieren"/>
+                        <ListBoxItem Content="Benutzer bearbeiten"/>
+                        <ListBoxItem Content="Account löschen"/>
+                    </ListBox>
+                </StackPanel>
+
+            </Grid>
+            
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label x:Name="SeltectedUserLabel" Grid.Column="1" Style="{StaticResource LabelStyle}" FontSize="20" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="2" x:Name="InputsField" Visibility="Visible" Margin="50,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" x:Name="ComboBoxField" Visibility="Visible">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label Content="Benutzer auswählen" Style="{StaticResource LabelStyle}" />
+                <ComboBox x:Name="UserComboBox" SelectionChanged="UserComboBox_SelectionChanged" Style="{StaticResource ComboBoxStyle}" 
+                          MinHeight="40" Grid.Column="1" VerticalAlignment="Center"/>
+                
+            </Grid>
+
+            <Grid Grid.Row="1" x:Name="UserNameField">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Username :" x:Name="BunutzernameLabel" Style="{StaticResource LabelStyle}" Grid.Row="1"/>
+                <TextBox x:Name="LoginUsernameInput"  FontSize="20" Grid.Column="1" VerticalAlignment="Center" Visibility="Visible"/>
+            </Grid>
+
+            <Grid Grid.Row="2" x:Name="PasswordField" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Passwort :" x:Name="PasswortLabel" Style="{StaticResource LabelStyle}" Grid.Row="2"/>
+                <PasswordBox x:Name="LoginPasswordInput" FontWeight="Bold" FontSize="20"  Grid.Column="1" VerticalAlignment="Center"/>
+                <TextBox x:Name="LoginPasswordInputTB" FontWeight="Bold" FontSize="20"  Grid.Column="1" VerticalAlignment="Center"  Visibility="Hidden"/>
+                <Button Content="👁" x:Name="BtnShowPassword" Foreground="DarkBlue" HorizontalAlignment="Right"   FontSize="18" Grid.Column="1" VerticalAlignment="Center" 
+                        Click="BtnShowPassword_Click" BorderBrush="{x:Null}" Background="{x:Null}"/>
+            </Grid>
+
+            <Grid Grid.Row="3" x:Name="PasswordAgainField" Visibility="Visible">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Passwort wiederholen :" x:Name="PasswortAgainLabel" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                <PasswordBox x:Name="LoginPasswordInputAgain" FontWeight="Bold" FontSize="20"  Grid.Column="1" VerticalAlignment="Center"/>
+                <TextBox     x:Name="LoginPasswordInputAgainTB" FontWeight="Bold" FontSize="20"  Grid.Column="1" VerticalAlignment="Center"  Visibility="Hidden"/>
+
+                <Button Content="👁" x:Name="BtnShowPasswordAgain" Foreground="DarkRed" HorizontalAlignment="Right"   FontSize="18" Grid.Column="1" 
+                        VerticalAlignment="Center"  Click="BtnShowPasswordAgain_Click" BorderBrush="{x:Null}" Background="{x:Null}"/>
+            </Grid>
+
+
+
+            <Grid Grid.Row="4" x:Name="BtnField" Margin="200,20">
+                <Button Content="Anmelden" x:Name="BtnAnmelden"   Click="LoginButton_Click" Style="{StaticResource MainButtonStyle}" Visibility="Collapsed"/>
+                <Button Content="Registrieren" x:Name="BtnRegistrieren"   Style="{StaticResource MainButtonStyle}" Visibility="Collapsed" Click="BtnRegistrieren_Click"/>
+
+                <Button Content="Account löschen" x:Name="BtnDelete"   Click="DeleteAccount"     Style="{StaticResource MainButtonStyle}" Visibility="Collapsed"/>
+                <Button Content="Änderungen speichern" x:Name="BtnSaveChanges" MinWidth="230"  Style="{StaticResource MainButtonStyle}" Visibility="Collapsed" Click="BtnSaveUserChanges"/>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+</Window>
